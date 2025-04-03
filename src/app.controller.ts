@@ -1,5 +1,6 @@
-import { Controller, Get, Param, Post } from '@nestjs/common';
+import { Controller, Get, Param, Post, Query } from '@nestjs/common';
 import { AppService } from './app.service';
+import { ParseLichessUrlPipe } from './middleware/pipe.transform.lichess_url';
 
 @Controller()
 export class AppController {
@@ -11,7 +12,7 @@ export class AppController {
   }
 
   @Get('get_swiss_games')
-  getSwissGames(): any {
-    return this.appService.getSwissGames();
+  getSwissGames(@Query('url', ParseLichessUrlPipe) url: string): any {
+    return this.appService.getSwissGames(url);
   }
 }

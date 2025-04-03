@@ -10,14 +10,9 @@ export class AppService {
     return 'Coach lichess!';
   }
 
-  async getSwissGames(): Promise<any> {
+  async getSwissGames(url: string): Promise<any> {
     try {
-      const response = await firstValueFrom(
-        this.httpService.get(
-          'https://lichess.org/api/swiss/mEWSBgMk/games?pgnInJson=true',
-        ),
-      );
-      console.log(response);
+      const response = await firstValueFrom(this.httpService.get(url));
       return response.data;
     } catch (error) {
       throw new Error(`Error fetching Swiss games: ${error.message}`);
