@@ -3056,7 +3056,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ajv@npm:8.17.1, ajv@npm:^8.0.0, ajv@npm:^8.9.0":
+"ajv@npm:8.17.1, ajv@npm:^8.0.0, ajv@npm:^8.17.1, ajv@npm:^8.9.0":
   version: 8.17.1
   resolution: "ajv@npm:8.17.1"
   dependencies:
@@ -3884,6 +3884,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "coach_helper_application@workspace:."
   dependencies:
+    ajv: "npm:^8.17.1"
     concurrently: "npm:^9.1.2"
   languageName: unknown
   linkType: soft
