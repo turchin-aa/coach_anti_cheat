@@ -1,6 +1,6 @@
 {
-  "name": "coach_helper_application",
-  "version": "0.1.0",
+  "name": "client",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
