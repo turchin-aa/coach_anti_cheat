@@ -1,5 +1,5 @@
 {
-    "name": "lichessback",
+    "name": "coach_helper_application",
     "private": true,
     "workspaces": [
         "client",
