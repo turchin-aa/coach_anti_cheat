@@ -37,3 +37,6 @@ function welcomePeople(x: string[] | string) {
 
 console.log(user);
 console.log(getLength('bob'));
+
+printId(1);
+welcomePeople('Artem!');
