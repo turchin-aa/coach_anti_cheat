@@ -6,7 +6,9 @@
         "server"
     ],
     "scripts": {
-        "start": "concurrently \"yarn workspace client start\" \"yarn workspace server start:dev\""
+        "start": "concurrently \"yarn workspace client start\" \"yarn workspace server start:dev\"",
+        "ts": "tsc -b",
+        "check": "tsc -b --noEmit"
     },
     "dependencies": {
         "ajv": "^8.17.1"
