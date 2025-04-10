@@ -1,0 +1,53 @@
+.container {
+    padding: 2rem;
+}
+
+.label {
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: 600;
+    color: white;
+    font-size: 1.25rem;
+    display: flex;
+    margin-left: 0.625rem;
+}
+
+.input {
+    margin-top: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    background-color: white;
+    width: 30%;
+    border: 0.125rem solid #3773ab;
+    font-weight: bold;
+    font-size: 1rem;
+    color: black;
+}
+
+.button {
+    padding: 0.5rem 1rem;
+    color: white;
+    background-color: #0f9f73;
+    border-radius: 0.5rem;
+    border: none;
+    cursor: pointer;
+    height: 100%;
+    width: 6rem;
+    align-self: flex-start;
+    margin-left: 0.625rem;
+    border: 0.125rem solid #0f9f73;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+.searchForm {
+    flex: 1;
+}
+
+.buttonSubmit {
+    background-color: #10b981;
+}
+
+.buttonSubmit:hover {
+    background-color: #059669;
+    border-color: #059669;
+}

@@ -1,0 +1,53 @@
+.table {
+    text-align: center;
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+
+    table-layout: fixed;
+}
+
+.componentWrapper {
+    width: 49.1%;
+    border-radius: 1rem;
+    overflow: hidden;
+    /* box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); */
+    margin-left: 2rem;
+}
+
+.tableWrapper {
+    overflow-x: auto;
+    overflow-y: auto;
+    scrollbar-width: none;
+    max-height: 400px;
+}
+
+.tableWrapper::-webkit-scrollbar {
+    display: none;
+}
+
+.tableHead {
+    background-color: #2f6597;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 0.5rem 0.25rem;
+}
+
+.tableBody {
+    background-color: white;
+    color: black;
+    border: 1.4px solid #2f6597;
+    padding: 0.2rem;
+}
+
+.table th:first-child,
+.table td:first-child {
+    width: 18%;
+}
+
+.table th:not(:first-child),
+.table td:not(:first-child) {
+    width: 9%;
+}

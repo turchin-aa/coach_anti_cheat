@@ -1,16 +1,17 @@
-import { Injectable } from '@nestjs/common';
-import { HttpService } from '@nestjs/axios';
 import { firstValueFrom } from 'rxjs';
+
+import { HttpService } from '@nestjs/axios';
+import { Injectable } from '@nestjs/common';
 
 @Injectable()
 export class AppService {
-  constructor(private readonly httpService: HttpService) {}
+  constructor(private readonly httpService: HttpService) { }
 
   getHello(): string {
     return 'Coach lichess!';
   }
 
-  async getSwissGames(url: string): Promise<any> {
+  async getSwissGames(url: string): Promise<unknown> {
     try {
       const response = await firstValueFrom(this.httpService.get(url));
       return response.data;
