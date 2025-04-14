@@ -9,8 +9,6 @@ import {
 	useReactTable,
 } from '@tanstack/react-table';
 
-import styles from '../module_styling/ScrollableTable.module.css';
-
 type PlayerData = {
   nickname: string;
   cheaterPercent: string | number;
@@ -28,17 +26,17 @@ type PlayerData = {
 const columnHelper = createColumnHelper<PlayerData>();
 
 const columns = [
-  columnHelper.accessor('nickname', { header: 'Nickname' }),
-  columnHelper.accessor('cheaterPercent', { header: '% cheater' }),
-  columnHelper.accessor('avgAccuracy', { header: '% avg accuracy' }),
-  columnHelper.accessor('noOpenAvgAccuracy', { header: '% no open avg accuracy' }),
-  columnHelper.accessor('abnormalMoves', { header: '# abnormal moves' }),
-  columnHelper.accessor('avgTime', { header: 'time avg (sec)' }),
-  columnHelper.accessor('totalMoves', { header: '# total moves' }),
-  columnHelper.accessor('accExistenceDays', { header: 'acc existence (days)' }),
-  columnHelper.accessor('totalAccGames', { header: '# total acc games' }),
-  columnHelper.accessor('fastMovesPercent', { header: '% fast moves (<15 sec)' }),
-  columnHelper.accessor('totalSwissGames', { header: '# total swiss games' }),
+  columnHelper.accessor('nickname', { header: 'Nick' }),
+  columnHelper.accessor('cheaterPercent', { header: '% Cheater' }),
+  columnHelper.accessor('avgAccuracy', { header: '% Acc' }),
+  columnHelper.accessor('noOpenAvgAccuracy', { header: '% NoOpen Acc' }),
+  columnHelper.accessor('abnormalMoves', { header: '# Abn Moves' }),
+  columnHelper.accessor('avgTime', { header: 'Avg Time (s)' }),
+  columnHelper.accessor('totalMoves', { header: '# Moves' }),
+  columnHelper.accessor('accExistenceDays', { header: 'Days Active' }),
+  columnHelper.accessor('totalAccGames', { header: '# Games' }),
+  columnHelper.accessor('fastMovesPercent', { header: '% Fast (<15s)' }),
+  columnHelper.accessor('totalSwissGames', { header: '# Swiss' }),
 ];
 
 const mockRow: PlayerData = {
@@ -65,16 +63,19 @@ export default function PlayerStatsTable() {
     });
 
     return (
-      <div className={styles.componentWrapper}>
-        <div className={styles.tableWrapper}>
-          <table className={styles.table}>
+      <div className="w-[55%] rounded-[1rem] overflow-hidden ml-8">
+        <div className="overflow-x-auto overflow-y-auto scrollbar-none max-h-[400px] [&::-webkit-scrollbar]:hidden">
+          <table className="w-full border-separate border-spacing-0 table-fixed text-center">
             <thead>
               {table.getHeaderGroups().map(headerGroup => (
                 <tr key={headerGroup.id}>
                   {headerGroup.headers.map(header => (
                     <th
                       key={header.id}
-                      className={`${styles.tableHead} ${header.id.includes('nickname') ? styles.nicknameColumn : ''}`}
+                      className={[
+                        'sticky top-0 z-[1] bg-[#2f6597] text-white px-1 py-2',
+                        header.id.includes('nickname') ? 'w-[18%]' : 'w-[9%]'
+                      ].join('')}
                     >
                       {flexRender(header.column.columnDef.header, header.getContext())}
                     </th>
@@ -88,7 +89,10 @@ export default function PlayerStatsTable() {
                   {row.getVisibleCells().map(cell => (
                     <td
                       key={cell.id}
-                      className={`${styles.tableBody} ${cell.column.id.includes('nickname') ? styles.nicknameColumn : ''}`}
+                      className={[
+                        'bg-white text-black border border-[1.4px] border-[#2f6597] p-[0.2rem]',
+                        cell.column.id.includes('nickname') ? 'w-[18%]' : 'w-[9%]'
+                      ].join('')}
                     >
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </td>
@@ -100,4 +104,4 @@ export default function PlayerStatsTable() {
         </div>
       </div>
     );
-  }
+}
