@@ -2,24 +2,20 @@ import { Controller, Get, Query } from '@nestjs/common'
 import { LichessService } from './lichess.service'
 import { GetSwissGamesDto } from './dto/get-swiss-games.dto'
 import { GetPlayerInfoDto } from './dto/get-player-info.dto'
-import { GetGameAnalysisDto } from './dto/get-game-analysis.dto'
+import { PlayerInfoResponseDto } from './dto/player-info-res.dto'
+import { SwissGamesResponseDto } from './dto/swiss-games-res.dto'
 
 @Controller('lichess')
 export class LichessController {
     constructor(private readonly lichessService: LichessService) {}
 
     @Get('get-swiss-games')
-    getSwissGames(@Query() dto: GetSwissGamesDto) {
-        return this.lichessService.getSwissGames(dto)
+    async getSwissGames(@Query() dto: GetSwissGamesDto): Promise<SwissGamesResponseDto[]> {
+        return await this.lichessService.getSwissGames(dto)
     }
 
     @Get('get-player-info')
-    getPlayerInfo(@Query() dto: GetPlayerInfoDto) {
-        return this.lichessService.getPlayerInfo(dto)
-    }
-
-    @Get('get-game-analysis')
-    getGameAnalysis(@Query() dto: GetGameAnalysisDto) {
-        return this.lichessService.getGameAnalysis(dto)
+    async getPlayerInfo(@Query() dto: GetPlayerInfoDto): Promise<PlayerInfoResponseDto> {
+        return await this.lichessService.getPlayerInfo(dto)
     }
 }

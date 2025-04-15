@@ -3,6 +3,6 @@ import { IsString } from 'class-validator'
 
 export class FenDto {
     @IsString()
-    @Transform(({ value }) => decodeURIComponent(value.trim()))
+    @Transform(({ value }) => value.trim())
     fenString: string
 }

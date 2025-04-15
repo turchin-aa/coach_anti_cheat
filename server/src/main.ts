@@ -1,11 +1,18 @@
 import { NestFactory } from '@nestjs/core'
-import { AppModule } from './src/app/app.module'
+import { AppModule } from './app/app.module'
 import { ConfigService } from '@nestjs/config'
+import { ValidationPipe } from '@nestjs/common'
 
 async function bootstrap() {
     const app = await NestFactory.create(AppModule, { abortOnError: false })
     const configService = app.get(ConfigService)
     const port = configService.get<number>('PORT_SERVER') || 5000
+
+    app.useGlobalPipes(
+        new ValidationPipe({
+            transform: true,
+        })
+    )
 
     await app.listen(port, () => {
         console.log(`🚀 Server is running on http://localhost:${port}`)

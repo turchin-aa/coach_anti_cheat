@@ -1,3 +1,5 @@
 export class ResStockfishFenDto {
-    fenString: string
+    success: boolean
+    evaluation: number
+    bestmove: string
 }
