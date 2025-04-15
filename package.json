@@ -10,7 +10,8 @@
         "ts": "tsc -b",
         "check": "tsc -b --noEmit",
         "lint": "concurrently \"yarn workspace client lint\" \"yarn workspace server lint\"",
-        "lint:fix": "concurrently \"yarn workspace client lint --fix\" \"yarn workspace server lint\""
+        "lint:fix": "concurrently \"yarn workspace client lint --fix\" \"yarn workspace server lint\"",
+        "format": "prettier --write ."
     },
     "dependencies": {
         "ajv": "^8.17.1"

@@ -1,18 +1,10 @@
 {
     "extends": "./tsconfig.json",
     "compilerOptions": {
-      "noEmit": false,
-      "composite": true,
-      "outDir": "./dist"
+        "noEmit": false,
+        "composite": true,
+        "outDir": "./dist"
     },
-    "include": [
-      "next-env.d.ts",
-      "**/*.ts",
-      "**/*.tsx"
-    ],
-    "exclude": [
-      "node_modules",
-      ".next",
-      "dist"
-    ]
-  }
+    "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx"],
+    "exclude": ["node_modules", ".next", "dist"]
+}

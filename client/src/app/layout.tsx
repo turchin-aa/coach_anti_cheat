@@ -1,17 +1,15 @@
-import './index.css';
+import './index.css'
 
-import React from 'react';
+import React from 'react'
 
 function Layout({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="uk">
-      <body>
-        <div>
-          {children}
-        </div>
-      </body>
-    </html>
-  );
-};
+    return (
+        <html lang="uk">
+            <body>
+                <div>{children}</div>
+            </body>
+        </html>
+    )
+}
 
-export default Layout;
+export default Layout
