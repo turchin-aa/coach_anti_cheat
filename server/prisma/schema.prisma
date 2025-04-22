@@ -1,0 +1,24 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model GameAnalysis {
+  id                 Int      @id @default(autoincrement())
+  username           String
+  cheatPercent       Float
+  accuracyAvg        Float
+  accuracyAvgNonOpen Float
+  movesTotal         Int
+  movesAbnormal      Int
+  movesFast          Int
+  timeAvg            Float
+  accountDays        Int
+  accountGames       Int
+  playedGames        Int
+  createdAt          DateTime @default(now())
+}

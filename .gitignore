@@ -33,7 +33,7 @@ lerna-debug.log*
 .pnpm-debug.log*
 
 # --- Environment Variables ---
-.env*
+.env
 
 # --- OS Files ---
 .DS_Store
