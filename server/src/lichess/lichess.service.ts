@@ -1,17 +1,18 @@
 import { Injectable } from '@nestjs/common'
 import { GetSwissGamesDto } from './dto/get-swiss-games.dto'
 import { HttpService } from '@nestjs/axios'
-import { SwissGamesResponseDto } from './dto/swiss-games-res.dto'
 import { GetPlayerInfoDto } from './dto/get-player-info.dto'
 import { PlayerInfoResponseDto } from './dto/player-info-res.dto'
 import { PlayerInfoApi } from './type/get-player-info-api.type'
 import { GetSwissGamesApiRes } from './type/get-swiss-games-api.type'
+import { GetGameInfoDto } from './dto/get-game-info.dto'
+import { GameInfoResponseDto } from './dto/game-info-res.dto'
 
 @Injectable()
 export class LichessService {
     constructor(private readonly httpService: HttpService) {}
 
-    async getSwissGames(dto: GetSwissGamesDto): Promise<SwissGamesResponseDto[]> {
+    async getSwissGames(dto: GetSwissGamesDto): Promise<GetSwissGamesApiRes[]> {
         try {
             const url = `https://lichess.org/api/swiss/${dto.tournamentId}/games`
             const headers = {
@@ -56,6 +57,18 @@ export class LichessService {
             }
         } catch (e) {
             throw new Error(`\n\n¯\\_(ツ)_/¯ getPlayerInfo: ${e.message}\n`)
+        }
+    }
+
+    async getGameInfo(dto: GetGameInfoDto): Promise<GameInfoResponseDto> {
+        try {
+            const url = `https://lichess.org/game/export/${dto.gameId}`
+
+            const response = await this.httpService.axiosRef.get(url)
+
+            return response.data
+        } catch (e) {
+            throw new Error(`\n\n¯\\_(ツ)_/¯ getGameInfo: ${e.message}\n`)
         }
     }
 }

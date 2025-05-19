@@ -4,6 +4,8 @@ import { GetSwissGamesDto } from './dto/get-swiss-games.dto'
 import { GetPlayerInfoDto } from './dto/get-player-info.dto'
 import { PlayerInfoResponseDto } from './dto/player-info-res.dto'
 import { SwissGamesResponseDto } from './dto/swiss-games-res.dto'
+import { GetGameInfoDto } from './dto/get-game-info.dto'
+import { GameInfoResponseDto } from './dto/game-info-res.dto'
 
 @Controller('lichess')
 export class LichessController {
@@ -17,5 +19,10 @@ export class LichessController {
     @Get('get-player-info')
     async getPlayerInfo(@Query() dto: GetPlayerInfoDto): Promise<PlayerInfoResponseDto> {
         return await this.lichessService.getPlayerInfo(dto)
+    }
+
+    @Get('get-game-info')
+    async getGameInfo(@Query() dto: GetGameInfoDto): Promise<GameInfoResponseDto> {
+        return await this.lichessService.getGameInfo(dto)
     }
 }

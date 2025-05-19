@@ -13,4 +13,5 @@ export interface GetSwissGamesApiRes {
     lastMoveAt: number
     status: string
     players: { white: GameUser; black: GameUser }
+    moves: string
 }

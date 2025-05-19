@@ -20,6 +20,7 @@ async function bootstrap() {
     });
 
     await app.listen(port, () => {
+        console.clear()
         console.log(`🚀 Server is running on http://localhost:${port}`)
     })
 }

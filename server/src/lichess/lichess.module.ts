@@ -7,5 +7,6 @@ import { HttpModule } from '@nestjs/axios'
     imports: [HttpModule],
     controllers: [LichessController],
     providers: [LichessService],
+    exports: [LichessService],
 })
 export class LichessModule {}
