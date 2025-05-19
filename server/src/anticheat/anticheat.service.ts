@@ -1,14 +1,15 @@
-import { PrismaService } from 'src/prisma/prisma.service';
+import { PrismaService } from 'src/prisma/prisma.service'
 
-import { Injectable } from '@nestjs/common';
+import { Injectable } from '@nestjs/common'
 
-import { GetSwissCheatingDto } from './dto/get-swiss-cheating.dto';
-import { ResultCheatingAnalyseDto } from './dto/result-cheating-analyse.dto';
-import { PlayerDataToCheck } from './type/player-data-to-check.type';
+import { GetSwissCheatingDto } from './dto/get-swiss-cheating.dto'
+import { ResultCheatingAnalyseDto } from './dto/result-cheating-analyse.dto'
+import { PlayerDataToCheck } from './type/player-data-to-check.type'
 
 @Injectable()
 export class AnticheatService {
     constructor(private readonly prismaService: PrismaService) { }
+
 
     async getSwissCheatingAnalyse(dto: GetSwissCheatingDto): Promise<ResultCheatingAnalyseDto> {
         const url = dto.tournamentUrl
@@ -20,7 +21,8 @@ export class AnticheatService {
         const cheaterPercent = this.generateCheatingProbability(data)
         return await this.prismaService.gameAnalysis.create({
             data: {
-                username: "TEXT NOT NULL",
+                username: 'TEXT NOT NULL',
+
                 cheatPercent: cheaterPercent,
                 accuracyAvg: 99,
                 accuracyAvgNonOpen: 76,
@@ -31,8 +33,9 @@ export class AnticheatService {
                 accountDays: 245,
                 accountGames: 321,
                 playedGames: 12,
-            }
-        });
+            },
+        })
+
     }
 
     private generateCheatingProbability(playerData: PlayerDataToCheck): number {

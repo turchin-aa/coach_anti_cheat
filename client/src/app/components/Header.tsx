@@ -1,7 +1,7 @@
 import Image from 'next/image'
 
-import settingsImage from '../../assets/settings.png'
 import shieldImage from '../../assets/shield.png'
+import SettingsMenu from './SettingsMenu'
 
 export default function Header() {
     return (
@@ -18,14 +18,7 @@ export default function Header() {
                 </span>
             </div>
             <div className="flex items-center">
-                <button className="bg-transparent border-0 cursor-pointer">
-                    <Image
-                        src={settingsImage}
-                        alt="Settings"
-                        width={32}
-                        height={32}
-                    />
-                </button>
+                <SettingsMenu />
             </div>
         </header>
     )

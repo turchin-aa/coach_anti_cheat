@@ -1,15 +1,12 @@
 import './index.css'
+import SessionWrapper from './components/SessionWrapper'
 
-import React from 'react'
-
-function Layout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
         <html lang="uk">
             <body>
-                <div>{children}</div>
+                <SessionWrapper>{children}</SessionWrapper>
             </body>
         </html>
     )
 }
-
-export default Layout
