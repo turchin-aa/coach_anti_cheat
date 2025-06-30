@@ -7,10 +7,11 @@ import { PlayerInfoApi } from './type/get-player-info-api.type'
 import { GetSwissGamesApiRes } from './type/get-swiss-games-api.type'
 import { GetGameInfoDto } from './dto/get-game-info.dto'
 import { GameInfoResponseDto } from './dto/game-info-res.dto'
+import { GetAllGamesDto } from './dto/get-all-games.dto'
 
 @Injectable()
 export class LichessService {
-    constructor(private readonly httpService: HttpService) {}
+    constructor(private readonly httpService: HttpService) { }
 
     async getSwissGames(dto: GetSwissGamesDto): Promise<GetSwissGamesApiRes[]> {
         try {
@@ -69,6 +70,28 @@ export class LichessService {
             return response.data
         } catch (e) {
             throw new Error(`\n\n¯\\_(ツ)_/¯ getGameInfo: ${e.message}\n`)
+        }
+    }
+
+    async getAllGames(dto: GetAllGamesDto): Promise<string[]> {
+        try {
+            const max = 200
+            const { username } = dto
+            const url = `https://lichess.org/api/games/user/${username}?analysed=true&moves=false&max=${max}&rated=true&accuracy=true&perfType=blitz,rapid,classical`
+            const headers = {
+                Authorization: `Bearer ${process.env.TOKEN_LICHESS_API}`,
+                Accept: 'application/x-ndjson', // translate to JSON
+            }
+
+            const response = await this.httpService.axiosRef.get<string>(url, {
+                headers,
+                responseType: 'text',
+            })
+
+            const lines = response.data.split('\n').filter(Boolean)
+            return lines
+        } catch (e) {
+            throw new Error(`\n\n¯\\_(ツ)_/¯ getAllGames: ${e.message}\n`)
         }
     }
 }

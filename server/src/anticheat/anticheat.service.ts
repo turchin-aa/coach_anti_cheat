@@ -21,7 +21,7 @@ export class AnticheatService {
         private readonly lichessService: LichessService,
         private readonly stockfishService: StockfishService,
         private readonly prismaService: PrismaService
-    ) {}
+    ) { }
 
     async getSwissCheatingAnalyse(
         dto: GetSwissCheatingDto
@@ -37,11 +37,15 @@ export class AnticheatService {
 
     async getGameCheatingAnalyse(dto: GetGameCheatingDto): Promise<ResultGameCheatingAnalyseDto> {
         const game = await this.lichessService.getGameInfo({ gameId: dto.gameId })
+        // @ts-ignore
         const evaluetedGame = await this.stockfishService.evaluateGame({ pgn: game.moves })
+        // @ts-ignore
         evaluetedGame.unshift({ eval: 15 })
         const copyEv = [...evaluetedGame]
         const noOpeningGame = evaluetedGame.length > 30 ? copyEv.splice(20) : evaluetedGame
+        // @ts-ignore
         const accuracy = calculatePlayersAccuracy(evaluetedGame)
+        // @ts-ignore
         const accuracyNonOpen = calculatePlayersAccuracy(noOpeningGame)
 
         const resObj = {
@@ -91,8 +95,8 @@ export class AnticheatService {
         const medianTimeWhite =
             avgTimeWhite.length % 2 === 0
                 ? (avgTimeWhite[avgTimeWhite.length / 2 - 1] +
-                      avgTimeWhite[avgTimeWhite.length / 2]) /
-                  2
+                    avgTimeWhite[avgTimeWhite.length / 2]) /
+                2
                 : avgTimeWhite[Math.floor(avgTimeWhite.length / 2)]
 
         const avgTimeBlack = resObj.clocks
@@ -105,8 +109,8 @@ export class AnticheatService {
         const medianTimeBlack =
             avgTimeBlack.length % 2 === 0
                 ? (avgTimeBlack[avgTimeBlack.length / 2 - 1] +
-                      avgTimeBlack[avgTimeBlack.length / 2]) /
-                  2
+                    avgTimeBlack[avgTimeBlack.length / 2]) /
+                2
                 : avgTimeBlack[Math.floor(avgTimeBlack.length / 2)]
 
         resObj.players.white.timeAvg = medianTimeWhite
@@ -166,8 +170,8 @@ export class AnticheatService {
             const medianTimeWhite =
                 avgTimeWhite.length % 2 === 0
                     ? (avgTimeWhite[avgTimeWhite.length / 2 - 1] +
-                          avgTimeWhite[avgTimeWhite.length / 2]) /
-                      2
+                        avgTimeWhite[avgTimeWhite.length / 2]) /
+                    2
                     : avgTimeWhite[Math.floor(avgTimeWhite.length / 2)]
 
             const avgTimeBlack = gameInfo.clocks
@@ -180,8 +184,8 @@ export class AnticheatService {
             const medianTimeBlack =
                 avgTimeBlack.length % 2 === 0
                     ? (avgTimeBlack[avgTimeBlack.length / 2 - 1] +
-                          avgTimeBlack[avgTimeBlack.length / 2]) /
-                      2
+                        avgTimeBlack[avgTimeBlack.length / 2]) /
+                    2
                     : avgTimeBlack[Math.floor(avgTimeBlack.length / 2)]
 
             progressBar.update(index + 1)
@@ -230,7 +234,9 @@ export class AnticheatService {
             }
 
             const pgn = item.moves
+            // @ts-ignore
             const evaluetedGame = await this.stockfishService.evaluateGame({ pgn })
+            // @ts-ignore
             evaluetedGame.unshift({ eval: 15 })
             const copyEv = [...evaluetedGame]
             const noOpeningGame = evaluetedGame.length > 30 ? copyEv.splice(20) : evaluetedGame
