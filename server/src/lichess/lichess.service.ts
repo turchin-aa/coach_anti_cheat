@@ -75,11 +75,12 @@ export class LichessService {
 
     async getAllGames(dto: GetAllGamesDto): Promise<string[]> {
         try {
+            const max = 200
             const { username } = dto
-            const url = `https://lichess.org/api/games/user/${username}?max=300&analysed=true&clocks=true&evals=true`
+            const url = `https://lichess.org/api/games/user/${username}?analysed=true&moves=false&max=${max}&rated=true&accuracy=true&perfType=blitz,rapid,classical`
             const headers = {
                 Authorization: `Bearer ${process.env.TOKEN_LICHESS_API}`,
-                Accept: 'application/x-ndjson',
+                Accept: 'application/x-ndjson', // translate to JSON
             }
 
             const response = await this.httpService.axiosRef.get<string>(url, {
