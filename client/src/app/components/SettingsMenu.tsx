@@ -61,6 +61,11 @@ export default function SettingsMenu() {
                                         Register
                                     </button>
                                 </Link>
+                                <Link href="/insights/">
+                                    <button className="block w-full text-left px-4 py-2 hover:bg-gray-100 rounded">
+                                        Solo Insights
+                                    </button>
+                                </Link>
                             </>
                         )}
                     </div>

@@ -9,7 +9,7 @@ import { BadRequestException, NotFoundException } from '@nestjs/common'
 
 @Injectable()
 export class AuthService {
-    constructor(private readonly prisma: PrismaService) { }
+    constructor(private readonly prisma: PrismaService) {}
 
     async register(registerDto: RegisterDto) {
         const validationErrors = await validate(registerDto)
@@ -24,7 +24,7 @@ export class AuthService {
         })
 
         if (existingUser) {
-            throw new BadRequestException('User already exists');
+            throw new BadRequestException('User already exists')
         }
 
         const hashedPassword = await bcrypt.hash(password, 10)

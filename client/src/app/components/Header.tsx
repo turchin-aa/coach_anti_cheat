@@ -1,5 +1,5 @@
 import Image from 'next/image'
-
+import Link from 'next/link'
 import shieldImage from '../../assets/shield.png'
 import SettingsMenu from './SettingsMenu'
 
@@ -13,9 +13,11 @@ export default function Header() {
                     width={44}
                     height={44}
                 />
-                <span className="font-mono font-semibold text-white text-[37px]">
-                    Coach Anti-cheat
-                </span>
+                <Link href="/">
+                    <span className="font-mono font-semibold text-white text-[37px]">
+                        Coach Anti-cheat
+                    </span>
+                </Link>
             </div>
             <div className="flex items-center">
                 <SettingsMenu />

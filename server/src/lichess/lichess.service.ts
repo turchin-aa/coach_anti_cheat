@@ -11,7 +11,7 @@ import { GetAllGamesDto } from './dto/get-all-games.dto'
 
 @Injectable()
 export class LichessService {
-    constructor(private readonly httpService: HttpService) { }
+    constructor(private readonly httpService: HttpService) {}
 
     async getSwissGames(dto: GetSwissGamesDto): Promise<GetSwissGamesApiRes[]> {
         try {

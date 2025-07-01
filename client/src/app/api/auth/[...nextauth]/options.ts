@@ -20,14 +20,13 @@ export const options: NextAuthOptions = {
                 username: {
                     label: 'Username:',
                     type: 'text',
-                    placeholder: 'Enter your username:'
+                    placeholder: 'Enter your username:',
                 },
                 password: {
                     label: 'Password',
                     type: 'password',
-                    placeholder: 'Enter your password:'
-                }
-
+                    placeholder: 'Enter your password:',
+                },
             },
             async authorize(credentials) {
                 try {
@@ -37,11 +36,11 @@ export const options: NextAuthOptions = {
                     })
                     return res.data ?? null
                 } catch (error) {
-                    console.error('Authorization error:', error);
+                    console.error('Authorization error:', error)
                     return null
                 }
-            }
-        })
+            },
+        }),
     ],
     session: {
         strategy: 'jwt',
@@ -67,6 +66,6 @@ export const options: NextAuthOptions = {
     },
     pages: {
         signIn: '/auth/signin',
-        newUser: '/auth/register'
+        newUser: '/auth/register',
     },
 }

@@ -10,7 +10,7 @@ import { GetAllGamesDto } from './dto/get-all-games.dto'
 
 @Controller('lichess')
 export class LichessController {
-    constructor(private readonly lichessService: LichessService) { }
+    constructor(private readonly lichessService: LichessService) {}
 
     @Get('get-swiss-games')
     async getSwissGames(@Query() dto: GetSwissGamesDto): Promise<SwissGamesResponseDto[]> {
