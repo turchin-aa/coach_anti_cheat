@@ -1,17 +1,18 @@
-import { Injectable } from '@nestjs/common'
-import { GetSwissGamesDto } from './dto/get-swiss-games.dto'
-import { HttpService } from '@nestjs/axios'
-import { GetPlayerInfoDto } from './dto/get-player-info.dto'
-import { PlayerInfoResponseDto } from './dto/player-info-res.dto'
-import { PlayerInfoApi } from './type/get-player-info-api.type'
-import { GetSwissGamesApiRes } from './type/get-swiss-games-api.type'
-import { GetGameInfoDto } from './dto/get-game-info.dto'
-import { GameInfoResponseDto } from './dto/game-info-res.dto'
-import { GetAllGamesDto } from './dto/get-all-games.dto'
+import { HttpService } from '@nestjs/axios';
+import { Injectable } from '@nestjs/common';
+
+import { GameInfoResponseDto } from './dto/game-info-res.dto';
+import { GetAllGamesDto } from './dto/get-all-games.dto';
+import { GetGameInfoDto } from './dto/get-game-info.dto';
+import { GetPlayerInfoDto } from './dto/get-player-info.dto';
+import { GetSwissGamesDto } from './dto/get-swiss-games.dto';
+import { PlayerInfoResponseDto } from './dto/player-info-res.dto';
+import { PlayerInfoApi } from './type/get-player-info-api.type';
+import { GetSwissGamesApiRes } from './type/get-swiss-games-api.type';
 
 @Injectable()
 export class LichessService {
-    constructor(private readonly httpService: HttpService) {}
+    constructor(private readonly httpService: HttpService) { }
 
     async getSwissGames(dto: GetSwissGamesDto): Promise<GetSwissGamesApiRes[]> {
         try {
@@ -75,8 +76,7 @@ export class LichessService {
 
     async getAllGames(dto: GetAllGamesDto): Promise<string[]> {
         try {
-            const max = 200
-            const { username } = dto
+            const { username, max = 20 } = dto // changed for time purposes and reactivity of user choice, can be changed to >100
             const url = `https://lichess.org/api/games/user/${username}?analysed=true&moves=false&max=${max}&rated=true&accuracy=true&perfType=blitz,rapid,classical`
             const headers = {
                 Authorization: `Bearer ${process.env.TOKEN_LICHESS_API}`,
