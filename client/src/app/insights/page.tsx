@@ -1,9 +1,18 @@
+import { getServerSession } from 'next-auth'
 import Link from 'next/link'
+import { redirect } from 'next/navigation'
 import React from 'react'
 
+import { authOptions } from '../api/auth/[...nextauth]/options'
 import Header from '../components/Header'
 
-const Home = () => {
+async function Home() {
+    const session = await getServerSession(authOptions)
+
+    if (!session) {
+        redirect('/auth/signin')
+    }
+
     return (
         <>
             <Header />
@@ -36,7 +45,7 @@ const Home = () => {
                                         Інформація про партію
                                     </h2>
                                     <p className="text-gray-600 text-lg leading-relaxed flex-grow">
-                                        Аналізуйте статистику гравцей: показники по партіях,
+                                        Аналізуйте статистику гравців: показники по партіях,
                                         інформацію про акаунти та виявлення можливого чітерства.
                                     </p>
                                 </div>

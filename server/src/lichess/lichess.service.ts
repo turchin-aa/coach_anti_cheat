@@ -1,18 +1,18 @@
-import { HttpService } from '@nestjs/axios';
-import { Injectable } from '@nestjs/common';
+import { HttpService } from '@nestjs/axios'
+import { Injectable } from '@nestjs/common'
 
-import { GameInfoResponseDto } from './dto/game-info-res.dto';
-import { GetAllGamesDto } from './dto/get-all-games.dto';
-import { GetGameInfoDto } from './dto/get-game-info.dto';
-import { GetPlayerInfoDto } from './dto/get-player-info.dto';
-import { GetSwissGamesDto } from './dto/get-swiss-games.dto';
-import { PlayerInfoResponseDto } from './dto/player-info-res.dto';
-import { PlayerInfoApi } from './type/get-player-info-api.type';
-import { GetSwissGamesApiRes } from './type/get-swiss-games-api.type';
+import { GameInfoResponseDto } from './dto/game-info-res.dto'
+import { GetAllGamesDto } from './dto/get-all-games.dto'
+import { GetGameInfoDto } from './dto/get-game-info.dto'
+import { GetPlayerInfoDto } from './dto/get-player-info.dto'
+import { GetSwissGamesDto } from './dto/get-swiss-games.dto'
+import { PlayerInfoResponseDto } from './dto/player-info-res.dto'
+import { PlayerInfoApi } from './type/get-player-info-api.type'
+import { GetSwissGamesApiRes } from './type/get-swiss-games-api.type'
 
 @Injectable()
 export class LichessService {
-    constructor(private readonly httpService: HttpService) { }
+    constructor(private readonly httpService: HttpService) {}
 
     async getSwissGames(dto: GetSwissGamesDto): Promise<GetSwissGamesApiRes[]> {
         try {
