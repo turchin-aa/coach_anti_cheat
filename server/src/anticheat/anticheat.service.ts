@@ -21,7 +21,7 @@ export class AnticheatService {
         private readonly lichessService: LichessService,
         private readonly stockfishService: StockfishService,
         private readonly prismaService: PrismaService
-    ) { }
+    ) {}
 
     async getSwissCheatingAnalyse(
         dto: GetSwissCheatingDto
@@ -35,18 +35,28 @@ export class AnticheatService {
         return playersArray
     }
 
+    // Updated evaluation filtering logic: added filtering of undefined/missing Stockfish evals and mates,
+    // improved noOpeningGame slicing, and ensured more reliable accuracy calculation based on valid positions.
     async getGameCheatingAnalyse(dto: GetGameCheatingDto): Promise<ResultGameCheatingAnalyseDto> {
         const game = await this.lichessService.getGameInfo({ gameId: dto.gameId })
         // @ts-ignore
-        const evaluetedGame = await this.stockfishService.evaluateGame({ pgn: game.moves })
+        let evaluetedGame = await this.stockfishService.evaluateGame({ pgn: game.moves })
         // @ts-ignore
         evaluetedGame.unshift({ eval: 15 })
+        evaluetedGame = evaluetedGame.filter(
+            // @ts-ignore
+            pos => pos.eval !== undefined || pos.mate !== undefined
+        )
         const copyEv = [...evaluetedGame]
-        const noOpeningGame = evaluetedGame.length > 30 ? copyEv.splice(20) : evaluetedGame
+        const noOpeningGame = evaluetedGame.length > 30 ? copyEv.slice(20) : evaluetedGame
+        const filteredNoOpeningGame = noOpeningGame.filter(
+            // @ts-ignore
+            pos => pos.eval !== undefined || pos.mate !== undefined
+        )
         // @ts-ignore
         const accuracy = calculatePlayersAccuracy(evaluetedGame)
         // @ts-ignore
-        const accuracyNonOpen = calculatePlayersAccuracy(noOpeningGame)
+        const accuracyNonOpen = calculatePlayersAccuracy(filteredNoOpeningGame)
 
         const resObj = {
             id: game.id,
@@ -95,8 +105,8 @@ export class AnticheatService {
         const medianTimeWhite =
             avgTimeWhite.length % 2 === 0
                 ? (avgTimeWhite[avgTimeWhite.length / 2 - 1] +
-                    avgTimeWhite[avgTimeWhite.length / 2]) /
-                2
+                      avgTimeWhite[avgTimeWhite.length / 2]) /
+                  2
                 : avgTimeWhite[Math.floor(avgTimeWhite.length / 2)]
 
         const avgTimeBlack = resObj.clocks
@@ -109,8 +119,8 @@ export class AnticheatService {
         const medianTimeBlack =
             avgTimeBlack.length % 2 === 0
                 ? (avgTimeBlack[avgTimeBlack.length / 2 - 1] +
-                    avgTimeBlack[avgTimeBlack.length / 2]) /
-                2
+                      avgTimeBlack[avgTimeBlack.length / 2]) /
+                  2
                 : avgTimeBlack[Math.floor(avgTimeBlack.length / 2)]
 
         resObj.players.white.timeAvg = medianTimeWhite
@@ -170,8 +180,8 @@ export class AnticheatService {
             const medianTimeWhite =
                 avgTimeWhite.length % 2 === 0
                     ? (avgTimeWhite[avgTimeWhite.length / 2 - 1] +
-                        avgTimeWhite[avgTimeWhite.length / 2]) /
-                    2
+                          avgTimeWhite[avgTimeWhite.length / 2]) /
+                      2
                     : avgTimeWhite[Math.floor(avgTimeWhite.length / 2)]
 
             const avgTimeBlack = gameInfo.clocks
@@ -184,8 +194,8 @@ export class AnticheatService {
             const medianTimeBlack =
                 avgTimeBlack.length % 2 === 0
                     ? (avgTimeBlack[avgTimeBlack.length / 2 - 1] +
-                        avgTimeBlack[avgTimeBlack.length / 2]) /
-                    2
+                          avgTimeBlack[avgTimeBlack.length / 2]) /
+                      2
                     : avgTimeBlack[Math.floor(avgTimeBlack.length / 2)]
 
             progressBar.update(index + 1)

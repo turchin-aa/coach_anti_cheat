@@ -8,7 +8,7 @@ import { convertMovesToFEN } from './util/convert-string-to-fen.util'
 
 @Injectable()
 export class StockfishService {
-    constructor() { }
+    constructor() {}
 
     async evaluateGame(dto: GameDto): Promise<MultiEvalDto[]> {
         const stockfishPath = execSync('which stockfish').toString().trim()
@@ -46,7 +46,9 @@ export class StockfishService {
                     }
 
                     if (line.includes('bestmove')) {
-                        currentLines.sort((a, b) => (b.eval ?? b.mate ?? 0) - (a.eval ?? a.mate ?? 0))
+                        currentLines.sort(
+                            (a, b) => (b.eval ?? b.mate ?? 0) - (a.eval ?? a.mate ?? 0)
+                        )
 
                         results.push({
                             moveIndex: index,
@@ -81,5 +83,4 @@ export class StockfishService {
             })
         })
     }
-
 }
